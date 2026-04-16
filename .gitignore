@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+
+.env
+.DS_Store
+
+# IDE and Editor files
+.idea/
+.vscode/
+*.swp
