@@ -1,8 +1,9 @@
 /**
- * Reverses an array in-place without using Array.prototype.sort.
- * Used to convert a descending-sorted array into an ascending-sorted array.
+ * Returns a reversed copy of an array without using Array.prototype.sort.
+ * Used to convert a descending-sorted array into an ascending-sorted array
+ * without mutating the original input.
  *
- * @param arr - The array to reverse
+ * @param arr - The array to copy and reverse
  * @returns A new array with elements in reversed order
  */
 function reverseArray(arr: number[]): number[] {
@@ -60,7 +61,7 @@ function mergeTwoSorted(a: number[], b: number[]): number[] {
  *
  * **Algorithm:**
  * 1. Reverse `collection_2` so it becomes ascending (O(n) — not sorting).
- * 2. Perform a 3-way merge using the classic two-pointer technique (O(n)).
+ * 2. Merge the three ascending arrays pairwise using the classic two-pointer technique (O(n)).
  *
  * Overall time complexity: **O(n)** where n = total number of elements.
  *
@@ -72,12 +73,12 @@ function mergeTwoSorted(a: number[], b: number[]): number[] {
 export function merge(
   collection_1: number[],
   collection_2: number[],
-  collection_3: number[]
+  collection_3: number[],
 ): number[] {
   // Step 1: Reverse collection_2 so it becomes ascending
   const collection_2_asc = reverseArray(collection_2);
 
-  // Step 2: Merge all three ascending arrays using two-pointer merges
+  // Step 2: Merge all three ascending arrays pairwise using two-pointer merges
   const merged_1_2 = mergeTwoSorted(collection_1, collection_2_asc);
   const result = mergeTwoSorted(merged_1_2, collection_3);
 

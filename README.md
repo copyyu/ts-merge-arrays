@@ -19,7 +19,7 @@ Returns a single array sorted in **ascending** order containing all elements.
 ## Algorithm
 
 1. **Reverse** `collection_2` to convert it from descending → ascending (O(n), not sorting).
-2. **Two-pointer merge** the three ascending arrays pairwise (O(n)).
+2. **Pairwise two-pointer merge** the three ascending arrays: first merge `collection_1` with reversed `collection_2`, then merge that result with `collection_3` (O(n)).
 
 Overall time complexity: **O(n)** where n = total number of elements.
 

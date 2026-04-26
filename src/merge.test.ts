@@ -1,22 +1,18 @@
 import { merge } from "./merge";
 
 describe("merge(collection_1, collection_2, collection_3)", () => {
-  // ────────────────────────────────────────────
-  // Basic / Happy-path cases
-  // ────────────────────────────────────────────
-
   it("should merge three simple arrays into a sorted result", () => {
-    const c1 = [1, 3, 5];       // ascending
-    const c2 = [6, 4, 2];       // descending
-    const c3 = [0, 7, 8];       // ascending
+    const c1 = [1, 3, 5]; // ascending
+    const c2 = [6, 4, 2]; // descending
+    const c3 = [0, 7, 8]; // ascending
 
     expect(merge(c1, c2, c3)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
   });
 
   it("should handle arrays of different lengths", () => {
-    const c1 = [1, 5, 10, 15];  // 4 elements
-    const c2 = [20, 12];        // 2 elements
-    const c3 = [3];             // 1 element
+    const c1 = [1, 5, 10, 15]; // 4 elements
+    const c2 = [20, 12]; // 2 elements
+    const c3 = [3]; // 1 element
 
     expect(merge(c1, c2, c3)).toEqual([1, 3, 5, 10, 12, 15, 20]);
   });
@@ -97,7 +93,9 @@ describe("merge(collection_1, collection_2, collection_3)", () => {
     const c2 = [500, 400, 150];
     const c3 = [50, 250, 600];
 
-    expect(merge(c1, c2, c3)).toEqual([50, 100, 150, 200, 250, 300, 400, 500, 600]);
+    expect(merge(c1, c2, c3)).toEqual([
+      50, 100, 150, 200, 250, 300, 400, 500, 600,
+    ]);
   });
 
   // ────────────────────────────────────────────
@@ -107,10 +105,13 @@ describe("merge(collection_1, collection_2, collection_3)", () => {
   it("should not call Array.prototype.sort", () => {
     const sortSpy = jest.spyOn(Array.prototype, "sort");
 
-    merge([1, 3], [4, 2], [5, 6]);
+    try {
+      merge([1, 3], [4, 2], [5, 6]);
 
-    expect(sortSpy).not.toHaveBeenCalled();
-    sortSpy.mockRestore();
+      expect(sortSpy).not.toHaveBeenCalled();
+    } finally {
+      sortSpy.mockRestore();
+    }
   });
 
   // ────────────────────────────────────────────
