@@ -1,11 +1,4 @@
-/**
- * Returns a reversed copy of an array without using Array.prototype.sort.
- * Used to convert a descending-sorted array into an ascending-sorted array
- * without mutating the original input.
- *
- * @param arr - The array to copy and reverse
- * @returns A new array with elements in reversed order
- */
+// Reverse array (descending → ascending) without using sort
 function reverseArray(arr: number[]): number[] {
   const result: number[] = new Array(arr.length);
   for (let i = 0; i < arr.length; i++) {
@@ -14,14 +7,7 @@ function reverseArray(arr: number[]): number[] {
   return result;
 }
 
-/**
- * Merges two ascending-sorted arrays into a single ascending-sorted array.
- * This is the classic two-pointer merge step from merge-sort.
- *
- * @param a - First ascending-sorted array
- * @param b - Second ascending-sorted array
- * @returns A merged, ascending-sorted array
- */
+// Two-pointer merge of two ascending-sorted arrays
 function mergeTwoSorted(a: number[], b: number[]): number[] {
   const result: number[] = [];
   let i = 0;
@@ -37,7 +23,6 @@ function mergeTwoSorted(a: number[], b: number[]): number[] {
     }
   }
 
-  // Append remaining elements
   while (i < a.length) {
     result.push(a[i]);
     i++;
@@ -50,37 +35,13 @@ function mergeTwoSorted(a: number[], b: number[]): number[] {
   return result;
 }
 
-/**
- * Merges three integer arrays into a single ascending-sorted array.
- *
- * **Constraints:**
- * - `collection_1` is sorted ascending (min → max), values ≥ 0
- * - `collection_2` is sorted **descending** (max → min), values ≥ 0
- * - `collection_3` is sorted ascending (min → max), values ≥ 0
- * - No built-in sort function is used.
- *
- * **Algorithm:**
- * 1. Reverse `collection_2` so it becomes ascending (O(n) — not sorting).
- * 2. Merge the three ascending arrays pairwise using the classic two-pointer technique (O(n)).
- *
- * Overall time complexity: **O(n)** where n = total number of elements.
- *
- * @param collection_1 - Ascending-sorted array of non-negative integers
- * @param collection_2 - Descending-sorted array of non-negative integers
- * @param collection_3 - Ascending-sorted array of non-negative integers
- * @returns A single ascending-sorted array containing all elements
- */
+// Merge three arrays into one ascending-sorted array (no sort allowed)
 export function merge(
   collection_1: number[],
   collection_2: number[],
   collection_3: number[],
 ): number[] {
-  // Step 1: Reverse collection_2 so it becomes ascending
   const collection_2_asc = reverseArray(collection_2);
-
-  // Step 2: Merge all three ascending arrays pairwise using two-pointer merges
   const merged_1_2 = mergeTwoSorted(collection_1, collection_2_asc);
-  const result = mergeTwoSorted(merged_1_2, collection_3);
-
-  return result;
+  return mergeTwoSorted(merged_1_2, collection_3);
 }

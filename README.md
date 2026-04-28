@@ -1,74 +1,87 @@
 # ts-merge-arrays
 
-Merge three sorted integer arrays into one ascending-sorted array — **without using any sort function**.
+รวม array จำนวนเต็ม 3 ชุดให้เป็น array เดียวที่เรียงจากน้อยไปมาก — **โดยไม่ใช้ฟังก์ชัน sort ใดๆ**
 
-## Problem Statement
+## โจทย์
 
 ```typescript
 merge(collection_1: number[], collection_2: number[], collection_3: number[]): number[]
 ```
 
-| Parameter      | Sort Order                  |
-| -------------- | --------------------------- |
-| `collection_1` | Ascending (min `0` → max)   |
-| `collection_2` | **Descending** (max → min `0`) |
-| `collection_3` | Ascending (min `0` → max)   |
+| Parameter      | ลักษณะข้อมูล                              |
+| -------------- | ----------------------------------------- |
+| `collection_1` | เรียงจากน้อยไปมาก (min `0` → max)        |
+| `collection_2` | **เรียงจากมากไปน้อย** (max → min `0`)    |
+| `collection_3` | เรียงจากน้อยไปมาก (min `0` → max)        |
 
-Returns a single array sorted in **ascending** order containing all elements.
+ผลลัพธ์คือ array เดียวที่รวมทุกตัวแล้วเรียงจากน้อยไปมาก
 
-## Algorithm
+## อัลกอริทึม
 
-1. **Reverse** `collection_2` to convert it from descending → ascending (O(n), not sorting).
-2. **Pairwise two-pointer merge** the three ascending arrays: first merge `collection_1` with reversed `collection_2`, then merge that result with `collection_3` (O(n)).
+1. **กลับ** `collection_2` จากมากไปน้อย → น้อยไปมาก (O(n) — ไม่ใช่ sort)
+2. **Two-Pointer Merge** รวม array ทีละคู่: `collection_1` + `collection_2` ที่กลับแล้ว จากนั้นรวมกับ `collection_3`
 
-Overall time complexity: **O(n)** where n = total number of elements.
+Time Complexity รวม: **O(n)** (n = จำนวนสมาชิกทั้งหมด)
 
-## Setup & Run
+## วิธีติดตั้งและใช้งาน
 
-### Prerequisites
+### ความต้องการ
 
-- [Node.js](https://nodejs.org/) (v18+ recommended)
-- npm (comes with Node.js)
+- [Node.js](https://nodejs.org/) (แนะนำ v18 ขึ้นไป)
+- npm (ติดมากับ Node.js)
 
-### Install Dependencies
+### ติดตั้ง Dependencies
 
 ```bash
 npm install
 ```
 
-### Run Unit Tests
+### รัน Unit Test
 
 ```bash
 npm test
 ```
 
-### Run Tests with Verbose Output
+### รัน Unit Test แบบดูรายละเอียด
 
 ```bash
 npx jest --verbose
 ```
 
-### Run Tests with Coverage
+### รัน Unit Test พร้อมดู Coverage
 
 ```bash
 npm run test:coverage
 ```
 
-### Build TypeScript
+### Build TypeScript → JavaScript
 
 ```bash
 npm run build
 ```
 
-## Project Structure
+## โครงสร้างโปรเจกต์
 
 ```
 ts-merge-arrays/
 ├── src/
-│   ├── merge.ts          # Core merge function
-│   └── merge.test.ts     # Unit tests (14 test cases)
-├── jest.config.js         # Jest configuration
-├── tsconfig.json          # TypeScript configuration
-├── package.json           # Project metadata & scripts
+│   ├── merge.ts          # ฟังก์ชันหลัก merge
+│   └── merge.test.ts     # Unit Test (14 เคส)
+├── jest.config.js        # ตั้งค่า Jest
+├── tsconfig.json         # ตั้งค่า TypeScript
+├── package.json          # Dependencies และ scripts
 └── README.md
 ```
+
+## Dependencies
+
+| Package       | เวอร์ชัน  | ใช้ทำอะไร                                        |
+| ------------- | --------- | ------------------------------------------------- |
+| `typescript`  | ^5.4.0    | TypeScript compiler                               |
+| `jest`        | ^29.7.0   | Test runner                                       |
+| `ts-jest`     | ^29.1.0   | ให้ Jest รัน TypeScript ได้โดยไม่ต้อง build ก่อน  |
+| `@types/jest` | ^29.5.0   | Type definitions สำหรับ Jest                      |
+
+---
+
+*MIT License*
