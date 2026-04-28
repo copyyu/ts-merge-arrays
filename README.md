@@ -8,6 +8,8 @@
 merge(collection_1: number[], collection_2: number[], collection_3: number[]): number[]
 ```
 
+> หมายเหตุ: TypeScript ไม่มี type `int[]` โดยตรง จึงใช้ `number[]` เพื่อแทน array ของตัวเลขจำนวนเต็มตามโจทย์
+
 | Parameter      | ลักษณะข้อมูล                              |
 | -------------- | ----------------------------------------- |
 | `collection_1` | เรียงจากน้อยไปมาก (min `0` → max)        |
@@ -29,6 +31,13 @@ Time Complexity รวม: **O(n)** (n = จำนวนสมาชิกทั
 
 - [Node.js](https://nodejs.org/) (แนะนำ v18 ขึ้นไป)
 - npm (ติดมากับ Node.js)
+
+### Clone Repository
+
+```bash
+git clone https://github.com/copyyu/ts-merge-arrays.git
+cd ts-merge-arrays
+```
 
 ### ติดตั้ง Dependencies
 
